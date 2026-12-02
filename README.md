@@ -87,7 +87,7 @@ motion-vocab/
 ├── booklets/                 仓库附带的成品
 │   ├── 03-版式与组件词汇册.html
 │   ├── 12-路径与轨道词汇册.html
-│   └── 索引.md               两册册目 + 其余 14 册的声明
+│   └── 索引.md               两册册目与分发说明
 ├── docs/
 │   └── INSTALL.md            安装 / 验收 / 排错
 └── screenshots/
@@ -97,27 +97,13 @@ motion-vocab/
 
 **读仓库的顺序**：想先用起来 → `README` 的“30 秒装上” → `docs/INSTALL.md`；想改 Skill → `SKILL.md` 建个整体印象，再按任务查 `references/`；想核验收 → `scripts/run_all.py`；想看成品长什么样 → `booklets/`。
 
-## 验收
+## 质量检查
 
-```bash
-# 十节册（12）——完整规格
-python scripts/run_all.py "booklets/12-路径与轨道词汇册.html" --section 10 --deny-file "scripts/deny-sample.txt"
+每册成品过五项检查：结构完整、JS 语法、样式纪律、窄屏不溢出、隐私扫描。两册样例均 5/5 通过；跑法与排错见 [`docs/INSTALL.md`](docs/INSTALL.md)。
 
-# 起步骨架（03）——只有 3 个 section，--section 必须给 3
-python scripts/run_all.py "booklets/03-版式与组件词汇册.html" --section 3 --deny-file "scripts/deny-sample.txt" --target-dir "booklets"
-```
+## 附带样例
 
-两册都是 **5/5**。注意 `--section` 要跟册子的真实节数对齐：拿 `--section 10` 去跑只有 3 节的 03，结构项必然 FAIL——那是口径错，不是册子坏。
-
-五项通过 = 结构 / JS 语法 / 样式纪律 / 窄屏不溢出 / 隐私扫描。缺 `playwright` 时溢出项会打印 `SKIP` 并返回退出码 3，**SKIP 不算通过**。
-
-`booklets/03` 与 `assets/样例-03` 是**同一份文件的副本**（字节相同），一个是给读者打开看的，一个是给 Skill 内部引用的。
-
-## 只带两册
-
-`booklets/` 里只有 **03 与 12** 两册，其余 14 册（01–02、04–11、13–16）不随仓库分发。
-
-`SKILL.md` 与 `references/words.md` 里的编号 1–16 是作者本地册库的号；在本仓库里查不到对应的册，就按“索引里没有”处理，**不要编**。完整册目见 [`booklets/索引.md`](booklets/索引.md)。
+`booklets/` 附带两册成品：`03` 起步骨架、`12` 十节全规格，可直接打开看成品样式。册目见 [`booklets/索引.md`](booklets/索引.md)。
 
 ## 许可
 
@@ -140,5 +126,5 @@ python scripts/run_all.py "booklets/03-版式与组件词汇册.html" --section 
 - 小红书：@Alpha_领域
 - 微信公众号：@Alpha_领域
 
-用本 Skill 做出的产出物（册子、页面、拆解稿）**不带这些 ID**，只有本仓库与这条 README 署名——产出的东西是给用的人署名的，不是给我打广告的。
+账号标识仅出现在本仓库与本 README；册子、页面、拆解稿等产出物保持独立，不附作者账号。
 

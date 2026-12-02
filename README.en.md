@@ -63,7 +63,7 @@ motion-vocab/
 ├── booklets/                 finished booklets shipped here
 │   ├── 03-版式与组件词汇册.html
 │   ├── 12-路径与轨道词汇册.html
-│   └── 索引.md               index of two + note on the other 14
+│   └── 索引.md               index of two + distribution note
 ├── docs/
 │   └── INSTALL.md            install / verify / troubleshooting
 └── screenshots/
@@ -73,16 +73,13 @@ motion-vocab/
 
 **Where to start**: to use it → “Install (30 seconds)” then `docs/INSTALL.md`; to modify the skill → `SKILL.md`, then the matching file in `references/`; to verify output → `scripts/run_all.py`; to see what a finished booklet looks like → `booklets/`.
 
-## Verify
+## Quality checks
 
-```bash
-python scripts/run_all.py "booklets/12-路径与轨道词汇册.html" --section 10 --deny-file "scripts/deny-sample.txt"
-python scripts/run_all.py "booklets/03-版式与组件词汇册.html" --section 3  --deny-file "scripts/deny-sample.txt" --target-dir "booklets"
-```
+Each booklet passes five checks: structure, JS syntax, style discipline, narrow-screen fit, privacy scan. Both sample booklets are 5/5; run commands and troubleshooting are in [`docs/INSTALL.md`](docs/INSTALL.md).
 
-## Scope
+## Sample booklets
 
-Only booklets **03** and **12** ship here; the other 14 stay local with the author. Numbers 1–16 are the author's own booklet numbers — if a number isn't in this repo, treat it as missing, don't guess.
+`booklets/` ships two finished samples: **03** starter skeleton and **12** full ten-section spec. See the index in [`booklets/索引.md`](booklets/索引.md).
 
 ## License and credit
 
